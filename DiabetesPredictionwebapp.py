@@ -1,7 +1,10 @@
 import numpy as np
 import pickle
 import streamlit as st
-loaded_model=pickle.load(open('C:/Users/Ilyas BS/Desktop/trained_model.sav','rb'))
+import os
+model_path=os.path.join(os.path.dirname(__file__),"trained_model.sav")
+
+loaded_model=pickle.load(open(model_path,'rb'))
 def diabetes_prediction(input_data):
     
     input_data_as_numpy_array=np.asarray(input_data)
